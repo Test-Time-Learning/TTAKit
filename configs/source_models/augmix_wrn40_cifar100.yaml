@@ -1,0 +1,22 @@
+# Hendrycks et al. AugMix WRN-40-2 trained on CIFAR-100.
+# CIFAR-100 sibling of augmix_wrn40_cifar10.yaml — same arch, same training
+# recipe, just num_classes=100. Used by CoTTA / EATA / SAR / ... as the
+# CIFAR-100-C source model.
+#
+# Upstream:   RobustBench `Hendrycks2020AugMix_WRN` (CIFAR-100, corruptions).
+#             Same key as the CIFAR-10 sibling; `dataset=` routes to weights.
+# AugMix:     https://arxiv.org/abs/1912.02781 (Apache-2.0)
+# Mirrored into our HF for revision pinning.
+#
+# The WRN arch normalizes inputs internally with mu=sigma=0.5, so the
+# preprocessing pipeline below is an identity Normalize on [0,1] tensors.
+name: augmix-wrn40-cifar100
+hf_repo: "{hf_org}/TTA-CIFAR-100-AugMix-WRN40"
+revision: "v1.0"
+framework: torchvision_hf
+arch: wrn_40_2_augmix
+task_type: classification
+input_size: 32
+num_classes: 100
+normalization_mean: [0.0, 0.0, 0.0]
+normalization_std:  [1.0, 1.0, 1.0]

@@ -1,0 +1,4 @@
+batch_size: 64
+adapt_steps_per_batch: 1
+max_batch_size: null
+class_prior: uniform

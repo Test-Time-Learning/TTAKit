@@ -1,0 +1,4 @@
+name: tent
+lr: 1.0e-3
+momentum: 0.9
+steps: 1

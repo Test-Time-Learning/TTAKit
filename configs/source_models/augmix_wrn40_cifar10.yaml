@@ -1,0 +1,24 @@
+# Hendrycks et al. AugMix WRN-40-2 trained on CIFAR-10.
+# This is the CIFAR-10 AugMix source model used by the TTA community
+# (CoTTA, EATA, SAR, ...) for CIFAR-10-C evaluation. TENT's Table 3 uses a
+# different (ResNet-26) variant that Hendrycks released via Google Drive,
+# but later TTA papers converged on this WRN-40-2 entry from RobustBench.
+#
+# Upstream:   RobustBench `Hendrycks2020AugMix_WRN` (CIFAR-10, corruptions)
+# AugMix:     https://arxiv.org/abs/1912.02781 (Apache-2.0)
+# Mirrored into our HF for revision pinning.
+# Naming:     TTA-{DATASET_BASE}-{MODEL} where DATASET_BASE is the clean
+#             training dataset, not the corrupted eval set.
+#
+# The WRN arch normalizes inputs internally with mu=sigma=0.5, so the
+# preprocessing pipeline below is an identity Normalize on [0,1] tensors.
+name: augmix-wrn40-cifar10
+hf_repo: "{hf_org}/TTA-CIFAR-10-AugMix-WRN40"
+revision: "v1.0"
+framework: torchvision_hf
+arch: wrn_40_2_augmix
+task_type: classification
+input_size: 32
+num_classes: 10
+normalization_mean: [0.0, 0.0, 0.0]
+normalization_std:  [1.0, 1.0, 1.0]
