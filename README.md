@@ -16,10 +16,12 @@ direct use in applications.
 
 | Task | Benchmarks | Metrics | Methods |
 |---|---|---|---|
-| Classification | CIFAR-10-C, CIFAR-100-C, ImageNet-C | error | source, tent, t3a, memo, adabn, eata, sar, deyo, cotta, rotta, note, obao, ods, santa, lame, dss, gold, rmt, tea, adacontrast |
-| Segmentation | Cityscapes-C, ADE20K-C | mIoU | source, tent, cotta, eata, sar, diga, svdp, vptta |
-| Detection (DETR) | COCO-C | COCO mAP | source, tent, cotta, eata, sar, mean-teacher, actmad, stfar, memclr |
-| Detection (Faster R-CNN) | COCO-C | COCO mAP | source, tent, cotta, eata, sar, actmad, mean-teacher, stfar, memclr, iou-filter, sgp |
+| Classification | CIFAR-10-C, CIFAR-100-C, ImageNet-C | error | tent, t3a, adabn, eata, sar, deyo, cotta, rotta, note, ods, santa, lame, gold, rmt, adacontrast |
+| Segmentation | Cityscapes-C, ADE20K-C | mIoU | tent, cotta, eata, sar, diga, svdp, vptta |
+| Detection (DETR) | COCO-C | COCO mAP | tent, cotta, eata, sar, mean-teacher, actmad, stfar, memclr |
+| Detection (Faster R-CNN) | COCO-C | COCO mAP | tent, cotta, eata, sar, actmad, mean-teacher, stfar, memclr, iou-filter, sgp |
+
+Each task additionally includes a non-adapted source baseline.
 
 Stream protocols include online, continual, gradual, episodic, interleaved,
 and Dirichlet label-shift variants. Every result records the hashes of the
