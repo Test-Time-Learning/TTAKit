@@ -14,11 +14,11 @@ from __future__ import annotations
 __version__ = "0.0.1"
 
 # Side-effect: register all built-in adapters / benchmarks / loaders /
-# metrics / pipelines so string-based config works out of the box.
+# metrics / modes so string-based config works out of the box.
 from . import adapters  # noqa: F401
 from . import benchmarks  # noqa: F401
 from . import metrics  # noqa: F401
-from . import pipelines  # noqa: F401
+from . import modes  # noqa: F401
 from . import source_models  # noqa: F401
 
 from .api import TTA, EvaluationResult, apply_tta
@@ -28,8 +28,8 @@ from .specs import (
     ClassificationPrediction,
     DetectionLabel,
     DetectionPrediction,
-    PipelineSpec,
     ProtocolSpec,
+    SamplingSpec,
     SegmentationLabel,
     SegmentationPrediction,
     SourceModelSpec,
@@ -46,7 +46,7 @@ __all__ = [
     "SourceModelSpec",
     "BenchmarkSpec",
     "ProtocolSpec",
-    "PipelineSpec",
+    "SamplingSpec",
     "StreamSpec",
     "TaskType",
     # Predictions / labels

@@ -1,0 +1,16 @@
+# DETR-ResNet-50 trained on COCO (91-class id space) — canonical detection
+# source model. ResNet backbone uses frozen BatchNorm, so norm-based TTA adapts
+# the transformer's LayerNorms (what tent-det updates).
+#
+# To be re-hosted under WNJXYK from upstream `facebook/detr-resnet-50`
+# (Apache-2.0), pinned by revision. The transformers detection loader uses the
+# model's own HF image processor (aspect-preserving resize), so input_size /
+# normalization here are not used for detection.
+name: detr-r50-coco
+hf_repo: "WNJXYK/TTA-COCO-DETR-R50"
+revision: "v1.0"
+framework: transformers
+arch: detr
+task_type: detection
+input_size: 800
+num_classes: 91

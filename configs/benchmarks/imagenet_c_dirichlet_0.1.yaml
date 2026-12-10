@@ -1,0 +1,31 @@
+# ImageNet-C with Dirichlet temporal correlation (alpha=0.1, strong correlation).
+# NOTE (ICLR 2023) primary non-i.i.d. evaluation setting.
+name: hf_classification
+hf_repo: "WNJXYK/TTA-ImageNet-C"
+revision: "v1.0"
+task_type: classification
+num_classes: 1000
+image_column: image
+label_column: label
+
+sampling:
+  type: dirichlet
+  dirichlet_alpha: 0.1
+
+# 15 corruption types × severity 5.
+streams:
+  - {domain: gaussian_noise,     severity: 5, split: severity_5, config_name: gaussian_noise}
+  - {domain: shot_noise,         severity: 5, split: severity_5, config_name: shot_noise}
+  - {domain: impulse_noise,      severity: 5, split: severity_5, config_name: impulse_noise}
+  - {domain: defocus_blur,       severity: 5, split: severity_5, config_name: defocus_blur}
+  - {domain: glass_blur,         severity: 5, split: severity_5, config_name: glass_blur}
+  - {domain: motion_blur,        severity: 5, split: severity_5, config_name: motion_blur}
+  - {domain: zoom_blur,          severity: 5, split: severity_5, config_name: zoom_blur}
+  - {domain: snow,               severity: 5, split: severity_5, config_name: snow}
+  - {domain: frost,              severity: 5, split: severity_5, config_name: frost}
+  - {domain: fog,                severity: 5, split: severity_5, config_name: fog}
+  - {domain: brightness,         severity: 5, split: severity_5, config_name: brightness}
+  - {domain: contrast,           severity: 5, split: severity_5, config_name: contrast}
+  - {domain: elastic_transform,  severity: 5, split: severity_5, config_name: elastic_transform}
+  - {domain: pixelate,           severity: 5, split: severity_5, config_name: pixelate}
+  - {domain: jpeg_compression,   severity: 5, split: severity_5, config_name: jpeg_compression}

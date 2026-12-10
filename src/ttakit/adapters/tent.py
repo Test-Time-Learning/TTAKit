@@ -1,23 +1,21 @@
 """TENT (Wang et al., ICLR 2021): test-time entropy minimization.
 
-One file, three registrations. Shared core in `_TENTBase`; task-specific
-subclasses only differ in how they read logits out of the source model's
-forward and how they wrap the prediction.
+Classification variant + the shared `_TENTBase` core. Task-specific subclasses
+live in their own files so that developing one task never changes another's
+``adapter_code_hash`` (the hash is taken over the file defining the registered
+class): segmentation in ``tent_seg.py``, detection in ``tent_det.py``. They
+import ``_TENTBase`` from here and differ only in how they read logits out of
+the source model's forward and how they wrap the prediction.
 """
 from __future__ import annotations
 
 from typing import Any
 
 import torch
-from torch import nn
 
 from ..registry import register_adapter
 from ..source_models.base import SourceModel
-from ..specs import (
-    ClassificationPrediction,
-    DetectionPrediction,
-    SegmentationPrediction,
-)
+from ..specs import ClassificationPrediction
 from .base import TTAMethod
 from .mixins import BNAdaptMixin, EntropyMinMixin
 
@@ -95,37 +93,3 @@ class TENTClassification(_TENTBase):
             class_ids=logits.argmax(dim=-1).detach(),
             logits=logits.detach(),
         )
-
-
-@register_adapter("tent", task_type="segmentation")
-class TENTSegmentation(_TENTBase):
-    task_type = "segmentation"
-
-    def _forward_logits(self, x: torch.Tensor) -> torch.Tensor:
-        return self.model(x)  # (B, C, H, W)
-
-    def _entropy_dim(self) -> int:
-        return 1
-
-    def _wrap(self, logits: torch.Tensor) -> SegmentationPrediction:
-        return SegmentationPrediction(class_map=logits.argmax(dim=1).detach())
-
-
-@register_adapter("tent", task_type="detection")
-class TENTDetection(_TENTBase):
-    """Detection TENT is non-trivial (which logits? per-box? per-proposal?).
-    We scaffold registration so `get_adapter('tent', 'detection')` succeeds,
-    but the body is deferred to M5. Calling `adapt_and_predict` raises.
-    """
-    task_type = "detection"
-
-    def _forward_logits(self, x: torch.Tensor) -> torch.Tensor:
-        raise NotImplementedError(
-            "TENT for detection is scheduled for M5. The right axis to "
-            "entropy-minimize over (class logits per proposal? per pixel?) "
-            "depends on the detector head and must be co-designed with the "
-            "transformers/ultralytics loader."
-        )
-
-    def _wrap(self, logits: torch.Tensor) -> DetectionPrediction:
-        raise NotImplementedError

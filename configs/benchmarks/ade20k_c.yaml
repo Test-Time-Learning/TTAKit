@@ -1,0 +1,34 @@
+# ADE20K-C — ADE20K val with the 15 ImageNet-C corruption types at severity 5.
+# 150 classes; ignore_index=255. Images are variable-resolution, so reproduction
+# protocols use batch_size: 1 (each image scored at native resolution).
+#
+# Built from ADE20K (https://groups.csail.mit.edu/vision/datasets/ADE20K/,
+# BSD-3-Clause) and re-hosted under WNJXYK, pinned by revision.
+name: hf_segmentation
+hf_repo: "WNJXYK/TTA-ADE20K-C"
+revision: "v1.0"
+task_type: segmentation
+num_classes: 150
+image_column: image
+label_column: mask
+
+sampling:
+  type: uniform
+
+# 15 corruption types × severity 5.
+streams:
+  - {domain: gaussian_noise,     severity: 5, split: severity_5, config_name: gaussian_noise}
+  - {domain: shot_noise,         severity: 5, split: severity_5, config_name: shot_noise}
+  - {domain: impulse_noise,      severity: 5, split: severity_5, config_name: impulse_noise}
+  - {domain: defocus_blur,       severity: 5, split: severity_5, config_name: defocus_blur}
+  - {domain: glass_blur,         severity: 5, split: severity_5, config_name: glass_blur}
+  - {domain: motion_blur,        severity: 5, split: severity_5, config_name: motion_blur}
+  - {domain: zoom_blur,          severity: 5, split: severity_5, config_name: zoom_blur}
+  - {domain: snow,               severity: 5, split: severity_5, config_name: snow}
+  - {domain: frost,              severity: 5, split: severity_5, config_name: frost}
+  - {domain: fog,                severity: 5, split: severity_5, config_name: fog}
+  - {domain: brightness,         severity: 5, split: severity_5, config_name: brightness}
+  - {domain: contrast,           severity: 5, split: severity_5, config_name: contrast}
+  - {domain: elastic_transform,  severity: 5, split: severity_5, config_name: elastic_transform}
+  - {domain: pixelate,           severity: 5, split: severity_5, config_name: pixelate}
+  - {domain: jpeg_compression,   severity: 5, split: severity_5, config_name: jpeg_compression}

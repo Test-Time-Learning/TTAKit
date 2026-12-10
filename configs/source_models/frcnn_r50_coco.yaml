@@ -1,0 +1,18 @@
+# Faster R-CNN ResNet-50-FPN trained on COCO (91-class id space) — the
+# two-stage detection source model, sibling of detr_r50_coco.yaml.
+#
+# Re-hosted under WNJXYK from torchvision's `fasterrcnn_resnet50_fpn` COCO
+# weights (the FrozenBN-backbone checkpoint), loaded into a real-BatchNorm
+# backbone (weights_backbone=None) so BN-based TTA has a genuine adaptation
+# surface. `arch: faster_rcnn` routes adapters to their *_rcnn variants via the
+# (name, task_type, arch) registry key. The torchvision GeneralizedRCNNTransform
+# does resize + normalization internally, so input_size / normalization here
+# are unused.
+name: frcnn-r50-coco
+hf_repo: "WNJXYK/TTA-COCO-FasterRCNN-R50"
+revision: "v1.0"
+framework: torchvision_det
+arch: faster_rcnn
+task_type: detection
+input_size: 800
+num_classes: 91

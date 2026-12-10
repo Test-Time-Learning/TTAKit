@@ -1,0 +1,13 @@
+name: eata
+lr: 1.0e-3
+momentum: 0.9
+weight_decay: 0.0
+steps: 1
+margin_factor: 0.4
+d_margin: 0.05
+prob_ema_decay: 0.9
+fisher_alpha: 1.0   # was 0.0 → anti-forgetting term was OFF (EATA == filtered
+                    # TENT, collapsing under continual label shift). With the
+                    # identity-Fisher L2-to-source fallback, ~1 anchors the BN
+                    # affine params; tune in {0.5,1,5} (the official 2000 is
+                    # calibrated for true gradient² Fisher, far too strong here).

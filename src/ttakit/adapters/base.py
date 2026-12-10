@@ -1,6 +1,6 @@
 """TTAMethod interface. Adapters are stateful across a stream;
 the runner calls lifecycle hooks (on_stream_start, on_domain_change, reset)
-according to the pipeline + protocol.
+according to the mode + protocol.
 
 `task_type` is a class attribute so the runner can sanity-check that the
 adapter subclass actually matches the benchmark. A TENTClassification is
@@ -52,7 +52,7 @@ class TTAMethod(abc.ABC):
         """Called before the first batch of a new stream."""
 
     def on_domain_change(self, old: StreamSpec, new: StreamSpec) -> None:
-        """Called when a continual pipeline crosses a domain boundary."""
+        """Called when a continual mode crosses a domain boundary."""
 
     @abc.abstractmethod
     def reset(self) -> None:

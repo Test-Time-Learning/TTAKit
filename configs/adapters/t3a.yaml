@@ -1,0 +1,8 @@
+name: t3a
+# T3A (matsuolab/T3A) is a domain-generalization method: supports seeded from
+# the source classifier weights, kept top-`filter_K` lowest-entropy per class.
+# On ImageNet-C corruption TTA it is genuinely weak (~source, sometimes a bit
+# below) and invariant to filter_K / support cap (verified filter_K∈{1,5,20,100}
+# all ≈86.8% on an ImageNet-C subset) — that is faithful behaviour, not a bug.
+filter_k: 100
+max_supports: 20000

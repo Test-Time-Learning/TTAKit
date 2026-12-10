@@ -1,0 +1,15 @@
+name: note
+# NON-OFFICIAL source: faithful NOTE needs an IABN-TRAINED source model
+# (official train_src.sh --iabn --iabn_k 4, ResNet-18). We retrofit IABN onto
+# the standard-BN source models shared with every other method, so NOTE under-
+# performs its published gains. The adapter logic below is faithful to official
+# code (TaesikGong/NOTE); only the source weights differ.
+lr: 1.0e-4            # official NOTE lr (Adam)
+weight_decay: 0.0      # official conf.py ImageNet opt
+steps: 1
+gate_threshold: 4.0  # official iabn_k=4 (soft-shrink threshold in std-errors)
+bn_momentum: 0.01    # official --bn_momentum: EMA rate for IABN running stats
+memory_size: 64      # official PBRS total capacity (fixed; was per-class 2 × 1000)
+replay_size: 64      # per-step balanced memory draw
+use_checkpoint: true       # IABN nested checkpoint: frees IABN intermediates per BN layer
+use_layer_checkpoint: true # layer1-4 checkpoint: stores only layer I/O, not conv activations

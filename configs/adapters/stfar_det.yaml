@@ -1,0 +1,16 @@
+# STFAR (2023) — detection-native TTA: EMA-teacher self-training (query-aligned
+# lr=1e-7 (grid fog×3000): DETR stfar drifts/collapses at >=1e-6 over the long online stream;
+# backbone-conv self-training does not suit DETR (frozen-BN ResNet in a transformer),
+# so only 1e-7 (~no-op, ≈source) is stable. Contrast: native FRCNN stfar works at 1e-6.
+# pseudo-box distillation) + feature-distribution alignment to source BN/FrozenBN
+# stats. lr matches the detection fair default (1e-5); tune in Phase C.
+name: stfar
+lr: 1.0e-7
+momentum: 0.9
+steps: 1
+teacher_decay: 0.999
+conf_threshold: 0.5     # teacher score gate for foreground pseudo-labels
+box_weight: 1.0
+bg_weight: 0.1
+align_weight: 0.1       # weight of the feature-alignment regularizer
+var_weight: 1.0

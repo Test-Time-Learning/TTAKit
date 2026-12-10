@@ -1,0 +1,12 @@
+# ImageNet-1K ResNet-18 (torchvision IMAGENET1K_V1). Small-scale CNN for the
+# model-axis evaluation. Weights mirrored to WNJXYK HF.
+name: resnet18-imagenet
+hf_repo: "WNJXYK/TTA-ImageNet-ResNet18"
+revision: "v1.0"
+framework: torchvision_hf
+arch: resnet18
+task_type: classification
+input_size: 224
+num_classes: 1000
+normalization_mean: [0.485, 0.456, 0.406]
+normalization_std:  [0.229, 0.224, 0.225]

@@ -1,0 +1,10 @@
+# Standard online-TTA protocol — one stream at a time, reset between
+# streams, batch_size=64 with a single adapt step per batch. Matches the
+# TENT paper's CIFAR-10-C / CIFAR-100-C reproduction settings.
+batch_size: 64
+adapt_steps_per_batch: 1
+max_batch_size: null
+
+mode: online
+reset_policy: per_stream
+seed: 0

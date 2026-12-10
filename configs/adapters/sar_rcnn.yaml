@@ -1,0 +1,7 @@
+# SAR on Faster R-CNN — SAM two-step + per-proposal reliable selection.
+name: sar
+lr: 1.0e-4
+steps: 1
+rho: 0.05
+margin_e0: 10.0
+reset_constant_em: 0.2

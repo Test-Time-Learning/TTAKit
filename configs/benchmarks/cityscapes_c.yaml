@@ -1,0 +1,35 @@
+# Cityscapes-C — Cityscapes val with the 15 ImageNet-C corruption types applied
+# at severity 5 (built with the `imagecorruptions` package). Corruption-style
+# analog of ImageNet-C for semantic segmentation. 19 train-id classes;
+# ignore_index=255.
+#
+# Built from Cityscapes (https://www.cityscapes-dataset.com/, registration +
+# non-commercial license) and re-hosted under WNJXYK, pinned by revision.
+name: hf_segmentation
+hf_repo: "WNJXYK/TTA-Cityscapes-C"
+revision: "v1.0"
+task_type: segmentation
+num_classes: 19
+image_column: image
+label_column: mask
+
+sampling:
+  type: uniform
+
+# 15 corruption types × severity 5.
+streams:
+  - {domain: gaussian_noise,     severity: 5, split: severity_5, config_name: gaussian_noise}
+  - {domain: shot_noise,         severity: 5, split: severity_5, config_name: shot_noise}
+  - {domain: impulse_noise,      severity: 5, split: severity_5, config_name: impulse_noise}
+  - {domain: defocus_blur,       severity: 5, split: severity_5, config_name: defocus_blur}
+  - {domain: glass_blur,         severity: 5, split: severity_5, config_name: glass_blur}
+  - {domain: motion_blur,        severity: 5, split: severity_5, config_name: motion_blur}
+  - {domain: zoom_blur,          severity: 5, split: severity_5, config_name: zoom_blur}
+  - {domain: snow,               severity: 5, split: severity_5, config_name: snow}
+  - {domain: frost,              severity: 5, split: severity_5, config_name: frost}
+  - {domain: fog,                severity: 5, split: severity_5, config_name: fog}
+  - {domain: brightness,         severity: 5, split: severity_5, config_name: brightness}
+  - {domain: contrast,           severity: 5, split: severity_5, config_name: contrast}
+  - {domain: elastic_transform,  severity: 5, split: severity_5, config_name: elastic_transform}
+  - {domain: pixelate,           severity: 5, split: severity_5, config_name: pixelate}
+  - {domain: jpeg_compression,   severity: 5, split: severity_5, config_name: jpeg_compression}

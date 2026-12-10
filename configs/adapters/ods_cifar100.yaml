@@ -1,0 +1,21 @@
+name: ods
+# Optimizer (Adam) — ODS official.
+lr: 1.0e-4
+wd: 0.0
+steps: 1
+# Label-shift refinement (LAME over source posteriors). CIFAR-100 has 100
+# classes, so the dense rbf graph (the CIFAR-10 setting) over-mixes predictions
+# and collapses accuracy; a sparse k-NN graph bounds the smoothing and keeps the
+# refinement stable. See _ods_lame.
+knn: 5
+affinity: knn
+max_steps: 100
+tol: 1.0e-8
+# Class-balanced reservoir + predicted-label queue, sized to match NOTE on
+# CIFAR-100 (per_class 10 × 100 classes = 1000), with a 64-sample balanced
+# replay per step (NOTE's replay_size) instead of forwarding the whole pool.
+queue_size: 1000
+replay_size: 64
+# Learnt BN statistics with a small momentum (use_learnt_stats: True).
+use_learnt_stats: true
+bn_momentum: 0.01

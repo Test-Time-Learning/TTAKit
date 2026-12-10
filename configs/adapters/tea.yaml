@@ -1,0 +1,10 @@
+name: tea
+lr: 1.0e-3
+beta: 0.9
+weight_decay: 0.0
+steps: 1
+sgld_steps: 20
+sgld_lr: 0.1
+sgld_std: 0.01
+reinit_freq: 0.05
+buffer_size: 10000   # match official TEA (cfgs/cifar10/energy.yaml)

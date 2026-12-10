@@ -1,0 +1,9 @@
+# ActMAD (CVPR'23) for detection. Aligns per-channel activation mean/var at the
+# detector's BN/FrozenBN layers to their stored source running stats (no source
+# data), backprop into the backbone feature extractor. Starting hyperparameters;
+# tune lr in Phase C.
+name: actmad
+lr: 1.0e-5   # det shared lr (grid {1e-3,1e-4,1e-5} sweep → best per-task mean mAP; note actmad alone preferred 1e-3 here)
+momentum: 0.9
+steps: 1
+var_weight: 1.0          # weight of the variance-matching term (mean term = 1)

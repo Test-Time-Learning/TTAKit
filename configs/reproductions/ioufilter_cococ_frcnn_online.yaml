@@ -1,0 +1,5 @@
+source_model: configs/source_models/frcnn_r50_coco.yaml
+benchmark:    configs/benchmarks/coco_c.yaml
+adapter:      configs/adapters/ioufilter_rcnn.yaml
+protocol:     configs/protocols/online_batch1.yaml
+seeds: [0, 1, 2, 3, 4]

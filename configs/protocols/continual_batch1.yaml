@@ -1,0 +1,11 @@
+# Continual TTA protocol for segmentation — streams processed in sequence with
+# no reset between domains (CoTTA continual setting). batch_size=1 because
+# full-resolution segmentation forward+backward is memory-heavy and seg-TTA
+# papers report per-image online adaptation.
+batch_size: 1
+adapt_steps_per_batch: 1
+max_batch_size: null
+
+mode: continual
+reset_policy: never
+seed: 0

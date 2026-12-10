@@ -1,0 +1,5 @@
+# ActMAD on Faster R-CNN — align backbone BN-input mean/var to source running stats.
+name: actmad
+lr: 1.0e-4
+steps: 1
+var_weight: 1.0

@@ -1,0 +1,5 @@
+source_model: configs/source_models/augmix_wrn40_cifar100.yaml
+benchmark:    configs/benchmarks/cifar100_c.yaml
+adapter:      configs/adapters/source.yaml
+protocol:     configs/protocols/online_batch64.yaml
+seeds: [0, 1, 2, 3, 4]

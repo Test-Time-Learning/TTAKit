@@ -1,0 +1,10 @@
+# FullyTTA / IoU-Filter on Faster R-CNN (CVPRW'24): IoU-consensus pseudo-label
+# lr grid-tuned on FRCNN (fog×3000): 1e-4 drifts the BN affine over the long online stream; 1e-6 best.
+# self-training of the backbone.
+name: ioufilter
+lr: 1.0e-6
+steps: 1
+teacher_decay: 0.999
+conf_threshold: 0.5
+iou_keep: 0.6
+box_weight: 1.0

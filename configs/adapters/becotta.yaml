@@ -1,0 +1,18 @@
+name: becotta
+lr: 1.0e-3
+weight_decay: 0.0
+beta: 0.9
+steps: 1
+num_experts: 8
+rank: 8
+expert_scale: 1.0
+router_temperature: 1.0
+lambda_ce_trg: 0.0    # was 1.0 — this term distils toward `self.teacher`, which
+                      # (train_norm=false → teacher EMA is a no-op) is the FROZEN
+                      # source model, anchoring the experts back to source. Drop it.
+lambda_entropy: 1.0   # was 0.1 — let entropy-min drive the experts (TENT-style).
+lambda_synergy: 0.1
+balance_weight: 1.0
+train_norm: false
+augment_hflip_prob: 0.5
+augment_noise_std: 0.0

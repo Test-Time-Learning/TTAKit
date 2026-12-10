@@ -1,0 +1,5 @@
+source_model: configs/source_models/segformer_b5_ade20k.yaml
+benchmark:    configs/benchmarks/ade20k_c.yaml
+adapter:      configs/adapters/source.yaml
+protocol:     configs/protocols/continual_batch1.yaml
+seeds: [0, 1, 2, 3, 4]

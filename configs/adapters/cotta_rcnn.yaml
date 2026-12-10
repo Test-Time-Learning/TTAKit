@@ -1,0 +1,7 @@
+# CoTTA on Faster R-CNN — mean-teacher consistency on per-proposal class dist
+# (shared proposals) + stochastic restore. Adapts BN affine (all-param collapses).
+name: cotta
+lr: 1.0e-4
+steps: 1
+teacher_decay: 0.999
+restore_prob: 0.01

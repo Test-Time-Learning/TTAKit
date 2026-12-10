@@ -1,0 +1,12 @@
+# ImageNet-1K ViT-B/16 (timm vit_base_patch16_224). Large transformer for the
+# model-axis. Weights mirrored to WNJXYK HF.
+name: vit-b16-imagenet
+hf_repo: "WNJXYK/TTA-ImageNet-ViT-B16"
+revision: "v1.0"
+framework: torchvision_hf
+arch: vit_base_patch16_224
+task_type: classification
+input_size: 224
+num_classes: 1000
+normalization_mean: [0.5, 0.5, 0.5]
+normalization_std:  [0.5, 0.5, 0.5]

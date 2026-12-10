@@ -1,15 +1,17 @@
-# CIFAR-100-C (Hendrycks & Dietterich, 2019) mirrored with pinned revision.
+# CIFAR-100-C (Hendrycks & Dietterich, 2019) — uniform i.i.d. sampling.
 # Upstream: https://zenodo.org/records/3555552 (CC BY 4.0)
-# Published as WNJXYK/TTA-CIFAR-100-C@v1.0 with all 19 corruption configs;
-# here we reference only the standard 15 (same list as CIFAR-10-C) at
-# severity 5 — the canonical TTA benchmark setting.
+# Canonical setting for TENT, EATA, SAR and most online-TTA methods.
 name: hf_classification
-hf_repo: "{hf_org}/TTA-CIFAR-100-C"
+hf_repo: "WNJXYK/TTA-CIFAR-100-C"
 revision: "v1.0"
 task_type: classification
 num_classes: 100
 image_column: image
 label_column: label
+
+sampling:
+  type: uniform
+
 # 15 corruption types × severity 5 — TENT / CoTTA / EATA / SAR setting.
 streams:
   - {domain: gaussian_noise,     severity: 5, split: severity_5, config_name: gaussian_noise}

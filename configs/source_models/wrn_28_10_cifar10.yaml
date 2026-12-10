@@ -1,0 +1,13 @@
+# WRN-28-10 — RobustBench "Standard" CIFAR-10 (the canonical CIFAR-10-C TTA
+# source model: CoTTA/RoTTA/EATA/TENT). RobustBench convention: [0,1] input.
+# Weights mirrored to WNJXYK HF; arch vendored from RobustBench.
+name: wrn-28-10-cifar10
+hf_repo: "WNJXYK/TTA-CIFAR-10-WRN28-10"
+revision: "v1.0"
+framework: torchvision_hf
+arch: wrn_28_10
+task_type: classification
+input_size: 32
+num_classes: 10
+normalization_mean: [0.0, 0.0, 0.0]
+normalization_std:  [1.0, 1.0, 1.0]

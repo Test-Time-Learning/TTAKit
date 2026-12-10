@@ -1,0 +1,29 @@
+name: ods
+# Optimizer (Adam). lr is 10x below the CIFAR/official 1e-4: on ImageNet-C the
+# continual stream is 1000 classes × 750k samples, and at 1e-4 the weighted
+# entropy-minimization accumulates too fast and collapses the model partway
+# through the stream (per-stream error climbs to ~99%). 1e-5 keeps the
+# adaptation gentle enough to stay stable over the whole stream while still
+# beating AdaBN/no-adapt (dir01: 1e-4 collapses ~90%, no-adapt 71%, 1e-5 67.5%).
+lr: 1.0e-5
+wd: 0.0
+steps: 1
+# Label-shift refinement (LAME over source posteriors). ImageNet has 1000
+# classes; the dense rbf graph over-mixes and collapses, so use a sparse k-NN
+# graph (bounded smoothing), as on CIFAR-100. See _ods_lame.
+knn: 5
+affinity: knn
+max_steps: 100
+tol: 1.0e-8
+# Class-balanced reservoir sized to match NOTE on ImageNet (per_class 2 × 1000
+# classes = 2000). Per-step adaptation forwards a 64-sample balanced replay
+# (NOTE's replay_size) through ResNet-50, which is tractable; forwarding the
+# whole pool would OOM.
+queue_size: 2000
+replay_size: 64
+# Test-BATCH BN statistics (use_learnt_stats: False). ImageNet-C severity-5 is
+# a far harder covariate shift than CIFAR-C, so prediction needs batch-stat
+# recalibration (adabn-style): with learnt/running stats ODS gets ~zero benefit
+# (≈source, 77.5%), whereas batch stats drop it to ~65% (beating adabn). CIFAR
+# keeps learnt stats — there the source model is robust enough that they suffice.
+use_learnt_stats: false

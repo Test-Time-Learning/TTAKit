@@ -1,0 +1,9 @@
+# TENT for detection: entropy-minimize the per-query class distribution,
+# adapting the DETR transformer's LayerNorm affine (ResNet BN is frozen).
+# Fair lr sweep on COCO-C {1e-3,1e-4,1e-5}: 1e-5 ~= source (best, least
+# disruptive), 1e-4 ~= source, 1e-3 degrades. Naive entropy-min barely helps
+# DETR detection (no-object class dominates) -- motivates task-native methods.
+name: tent
+lr: 1.0e-5
+momentum: 0.9
+steps: 1

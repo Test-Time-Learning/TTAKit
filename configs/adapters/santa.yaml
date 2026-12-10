@@ -1,0 +1,12 @@
+name: santa
+lr: 1.0e-3
+momentum: 0.9
+weight_decay: 0.0
+steps: 1
+lambda_ce_trg: 1.0
+lambda_cont: 1.0
+temperature: 0.1
+param_selector: bn_affine
+augment_hflip_prob: 0.5
+augment_noise_std: 0.0
+augment_translate: 0

@@ -1,0 +1,17 @@
+name: dss
+lr: 1.0e-3
+momentum: 0.9
+weight_decay: 0.0
+steps: 1
+teacher_decay: 0.999
+threshold_momentum: 0.999
+sharpen_temperature: 0.6
+negative_threshold: 0.05
+positive_weight: 1.0
+negative_weight: 1.0
+restore_prob: 0.01
+augmentations: 32
+augment_hflip_prob: 0.5
+augment_noise_std: 0.0
+param_selector: all
+max_batch_size: 64

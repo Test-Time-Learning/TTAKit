@@ -1,0 +1,11 @@
+# SVDP (AAAI'24) — segmentation-native continual TTA. Sparse input-space visual
+# prompt (applied at high-uncertainty pixels) + EMA-teacher distillation; trains
+# the prompt and SegFormer LayerNorm affine. Shared fair hyperparameters.
+name: svdp
+lr: 1.0e-4          # LayerNorm affine lr (shared seg fair lr)
+prompt_lr: 1.0e-2   # input-prompt lr (prompt needs a larger step than the affine)
+momentum: 0.9
+steps: 1
+teacher_decay: 0.999
+sparsity: 0.5       # fraction of (highest-entropy) pixels that get the prompt
+entropy_weight: 1.0

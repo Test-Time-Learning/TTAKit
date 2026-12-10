@@ -1,0 +1,8 @@
+# Mean-Teacher self-training on Faster R-CNN (shared-proposals distillation).
+name: meanteacher
+lr: 1.0e-4
+steps: 1
+teacher_decay: 0.999
+conf_threshold: 0.5
+box_weight: 1.0
+bg_weight: 0.1

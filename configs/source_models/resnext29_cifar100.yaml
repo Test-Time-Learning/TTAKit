@@ -1,0 +1,13 @@
+# ResNeXt-29 (4x32d) — RobustBench Hendrycks2020AugMix CIFAR-100 (the canonical
+# CIFAR-100-C TTA source model). Normalizes input internally (mu=sigma=0.5),
+# so identity norm here. Weights on WNJXYK HF; arch vendored from RobustBench.
+name: resnext29-cifar100
+hf_repo: "WNJXYK/TTA-CIFAR-100-ResNeXt29"
+revision: "v1.0"
+framework: torchvision_hf
+arch: resnext29_augmix
+task_type: classification
+input_size: 32
+num_classes: 100
+normalization_mean: [0.0, 0.0, 0.0]
+normalization_std:  [1.0, 1.0, 1.0]

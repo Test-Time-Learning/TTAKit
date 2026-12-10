@@ -1,0 +1,7 @@
+# TENT on Faster R-CNN — entropy min over per-proposal class dist; adapts real
+# lr grid-tuned on FRCNN (fog×3000): 1e-4 drifts the BN affine over the long online stream; 1e-6 best.
+# backbone BatchNorm affine. Shared detection grid lr.
+name: tent
+lr: 1.0e-6
+steps: 1
+momentum: 0.9

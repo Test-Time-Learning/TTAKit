@@ -1,0 +1,9 @@
+# Online TTA protocol for segmentation — each domain evaluated independently,
+# adapter reset per stream. batch_size=1 (full-resolution per-image adaptation).
+batch_size: 1
+adapt_steps_per_batch: 1
+max_batch_size: null
+
+mode: online
+reset_policy: per_stream
+seed: 0

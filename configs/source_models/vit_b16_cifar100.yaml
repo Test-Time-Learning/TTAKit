@@ -1,0 +1,12 @@
+# ViT-B/16 (ImageNet-21k) fine-tuned on CIFAR-100 @224px (edadaltocg, timm fmt).
+# Transformer for the model-axis; CIFAR-C upsampled 32->224. Weights on WNJXYK HF.
+name: vit-b16-cifar100
+hf_repo: "WNJXYK/TTA-CIFAR-100-ViT-B16"
+revision: "v1.0"
+framework: torchvision_hf
+arch: vit_base_patch16_224
+task_type: classification
+input_size: 224
+num_classes: 100
+normalization_mean: [0.5, 0.5, 0.5]
+normalization_std:  [0.5, 0.5, 0.5]

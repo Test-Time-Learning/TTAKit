@@ -1,0 +1,27 @@
+name: adacontrast
+# NON-OFFICIAL on corruption: AdaContrast's own paper/code only cover
+# VisDA/DomainNet. These values follow the recognised online-corruption TTA
+# benchmark — mariodoebler/test-time-adaptation (Döbler/Marsden/Yang, "In Search
+# of Lost Online Test-Time Adaptation: A Survey", IJCV 2024), cfgs/*/adacontrast.yaml.
+lr: 2.0e-4          # benchmark: SGD lr 2e-4, all datasets (CIFAR/ImageNet)
+momentum: 0.9
+weight_decay: 1.0e-4
+nesterov: true
+steps: 1            # online single-pass (one step / batch)
+moco_momentum: 0.999
+temperature: 0.07
+queue_size: 16384
+num_neighbors: 10
+refine_min_queue_size: 1024   # benchmark refines once the online bank is populated
+refine_method: nearest_neighbors
+dist_type: cosine
+contrast_type: class_aware
+ce_sup_type: weak_strong
+alpha: 1.0
+beta: 1.0
+eta: 1.0
+param_selector: all       # benchmark fine-tunes the FULL backbone (not BN-only)
+strong_aug: moco_v2       # moco-v2 strong view (random-resized-crop, jitter,
+                          # grayscale, blur, flip); weak view = the test image
+predict_refined: false    # predict plain classifier logits
+max_batch_size: 16

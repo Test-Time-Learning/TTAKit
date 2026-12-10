@@ -1,0 +1,12 @@
+# SAR for segmentation. Sharpness-aware (SAM) update + per-pixel reliable-sample
+# selection + EMA recovery trigger. Starting hyperparameters pending Phase C
+# validation against published continual-TTA-seg numbers.
+name: sar
+lr: 1.0e-4   # shared fair lr across BOTH seg datasets (Cityscapes-C + ADE20K-C); 1e-3 collapses ADE
+momentum: 0.9
+rho: 0.05   # SAM radius = SAR paper / cls default; 0.5 overshoots (perturbation L2 norm = rho, lr-independent) and degraded sar
+adaptive: false
+steps: 1
+margin_factor: 0.4
+reset_constant_em: 0.2
+ema_decay: 0.9

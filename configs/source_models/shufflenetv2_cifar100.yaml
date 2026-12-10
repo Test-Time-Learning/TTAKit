@@ -1,0 +1,12 @@
+# ShuffleNetV2-x0.5 CIFAR-100 (chenyaofo, standard training). Small efficient CNN
+# for the model-axis. Arch vendored; weights on WNJXYK HF.
+name: shufflenetv2-cifar100
+hf_repo: "WNJXYK/TTA-CIFAR-100-ShuffleNetV2"
+revision: "v1.0"
+framework: torchvision_hf
+arch: "chenyaofo:cifar100_shufflenetv2_x0_5"
+task_type: classification
+input_size: 32
+num_classes: 100
+normalization_mean: [0.5071, 0.4865, 0.4409]
+normalization_std:  [0.2673, 0.2564, 0.2762]

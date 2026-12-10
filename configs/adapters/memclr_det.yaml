@@ -1,0 +1,11 @@
+# MemCLR (WACV'23) — detection-native TTA: mean-teacher + memory-bank contrastive
+# (InfoNCE) on per-query instance embeddings. Adapts DETR transformer LayerNorm.
+# lr matches the detection fair default (1e-5); tune in Phase C.
+name: memclr
+lr: 1.0e-5
+momentum: 0.9
+steps: 1
+teacher_decay: 0.999
+conf_threshold: 0.5
+temperature: 0.1     # InfoNCE temperature
+memory_size: 256     # instance-embedding memory bank capacity

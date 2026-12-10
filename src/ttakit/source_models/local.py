@@ -79,4 +79,10 @@ class LocalSourceModel(SourceModel):
             return self.backbone.parameters()
         if selector in ("bn_affine", "bn_all"):
             return _default_bn_affine(self.backbone)
+        if selector == "backbone":
+            # Conv/feature backbone only, detection head frozen. If the wrapped
+            # module exposes a `.backbone` submodule use it; otherwise fall back
+            # to every parameter.
+            bb = getattr(self.backbone, "backbone", None)
+            return bb.parameters() if bb is not None else self.backbone.parameters()
         raise ValueError(f"Local wrapper does not know selector '{selector}'")

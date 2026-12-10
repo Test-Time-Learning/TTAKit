@@ -1,0 +1,13 @@
+# STFAR on Faster R-CNN (native): backbone-only self-training + feature alignment.
+# lr grid-tuned on FRCNN (fog×3000): 1e-4 drifts the BN affine over the long online stream; 1e-6 best.
+name: stfar
+lr: 1.0e-6
+steps: 1
+teacher_decay: 0.999
+conf_threshold: 0.5
+box_weight: 1.0
+bg_weight: 0.1
+align_weight: 0.1       # global backbone BN feature alignment (source-anchored)
+var_weight: 1.0
+roi_align_weight: 0.01  # foreground RoI online-EMA self-consistency (compromise)
+roi_ema_decay: 0.9

@@ -1,28 +1,31 @@
 """Plugin registry. Five buckets — adapters, benchmarks, source-model
-loaders, metrics, pipelines — all populated by import-time decorators.
+loaders, metrics, modes — all populated by import-time decorators.
 
-Adapters are keyed by `(name, task_type)` so the same method name can
-register three separate implementations (classification / detection /
-segmentation) from one file.
+Adapters are keyed by `(name, task_type, arch)` so the same method name can
+register separate implementations per task (classification / detection /
+segmentation) AND per architecture within a task. `arch=None` is the generic
+variant (DETR detection, all classification/segmentation); an arch-specific
+variant (e.g. `arch="faster_rcnn"`) takes precedence when the source model's
+`arch` matches, otherwise lookup falls back to the generic `arch=None` entry.
 """
 from __future__ import annotations
 
-from typing import Callable, Type
+from typing import Callable, Optional, Type
 
 from .specs import TaskType
 
-_ADAPTERS: dict[tuple[str, str], Type] = {}
+_ADAPTERS: dict[tuple[str, str, Optional[str]], Type] = {}
 _BENCHMARKS: dict[str, Type] = {}
 _SOURCE_MODEL_LOADERS: dict[str, Callable] = {}
 _METRICS: dict[str, Callable] = {}
-_PIPELINES: dict[str, Type] = {}
+_MODES: dict[str, Type] = {}
 
 
 # -------------------------------------------------------------- adapters
 
-def register_adapter(name: str, task_type: TaskType):
+def register_adapter(name: str, task_type: TaskType, arch: Optional[str] = None):
     def deco(cls):
-        key = (name, task_type)
+        key = (name, task_type, arch)
         if key in _ADAPTERS:
             raise ValueError(f"Adapter {key!r} already registered")
         _ADAPTERS[key] = cls
@@ -30,23 +33,26 @@ def register_adapter(name: str, task_type: TaskType):
     return deco
 
 
-def get_adapter(name: str, task_type: TaskType):
-    key = (name, task_type)
+def get_adapter(name: str, task_type: TaskType, arch: Optional[str] = None):
+    # Prefer the arch-specific variant; fall back to the generic (arch=None) one.
+    if arch is not None and (name, task_type, arch) in _ADAPTERS:
+        return _ADAPTERS[(name, task_type, arch)]
+    key = (name, task_type, None)
     if key not in _ADAPTERS:
-        same_name = sorted(tt for (n, tt) in _ADAPTERS if n == name)
+        same_name = sorted({tt for (n, tt, _a) in _ADAPTERS if n == name})
         if same_name:
             raise KeyError(
                 f"Adapter '{name}' has no '{task_type}' variant. "
                 f"Registered task_types for '{name}': {same_name}"
             )
         raise KeyError(
-            f"Unknown adapter '{name}'. Known: {sorted({n for (n, _) in _ADAPTERS})}"
+            f"Unknown adapter '{name}'. Known: {sorted({n for (n, _t, _a) in _ADAPTERS})}"
         )
     return _ADAPTERS[key]
 
 
-def list_adapters() -> list[tuple[str, str]]:
-    return sorted(_ADAPTERS)
+def list_adapters() -> list[tuple[str, str, Optional[str]]]:
+    return sorted(_ADAPTERS, key=lambda k: (k[0], k[1], k[2] or ""))
 
 
 # -------------------------------------------------------------- benchmarks
@@ -114,22 +120,23 @@ def list_metrics() -> list[str]:
     return sorted(_METRICS)
 
 
-# -------------------------------------------------------------- pipelines
+# -------------------------------------------------------------- modes
 
-def register_pipeline(type_: str):
+def register_mode(name: str):
+    """Register a protocol-mode driver class by its mode enum value."""
     def deco(cls):
-        if type_ in _PIPELINES:
-            raise ValueError(f"Pipeline '{type_}' already registered")
-        _PIPELINES[type_] = cls
+        if name in _MODES and _MODES[name] is not cls:
+            raise ValueError(f"Mode '{name}' already registered to a different class")
+        _MODES[name] = cls
         return cls
     return deco
 
 
-def get_pipeline(type_: str):
-    if type_ not in _PIPELINES:
-        raise KeyError(f"Unknown pipeline '{type_}'. Known: {sorted(_PIPELINES)}")
-    return _PIPELINES[type_]
+def get_mode(name: str):
+    if name not in _MODES:
+        raise KeyError(f"Unknown mode '{name}'. Known: {sorted(_MODES)}")
+    return _MODES[name]
 
 
-def list_pipelines() -> list[str]:
-    return sorted(_PIPELINES)
+def list_modes() -> list[str]:
+    return sorted(_MODES)

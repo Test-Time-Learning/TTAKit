@@ -1,0 +1,14 @@
+# Standard ImageNet-1K ResNet-50 source model for ImageNet-C evaluation.
+# This mirrors the RobustBench ImageNet-C `Standard_R50` entry, whose model
+# definition is torchvision.models.resnet50(pretrained=True) with external
+# ImageNet mean/std normalization.
+name: resnet50-imagenet
+hf_repo: "WNJXYK/TTA-ImageNet-ResNet50"
+revision: "v1.0"
+framework: torchvision_hf
+arch: resnet50
+task_type: classification
+input_size: 224
+num_classes: 1000
+normalization_mean: [0.485, 0.456, 0.406]
+normalization_std:  [0.229, 0.224, 0.225]

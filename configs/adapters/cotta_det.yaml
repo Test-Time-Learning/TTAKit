@@ -1,0 +1,17 @@
+# CoTTA for detection. Mean-teacher consistency on the per-query class
+# distribution + stochastic restore. augmentations: 0 — and this one CANNOT be
+# aligned to the cls/seg count: the teacher averages per-query class dists
+# (B,Q,C+1) whose Q axis is NOT spatial, so an hflip cannot be "un-flipped"
+# back into query correspondence (DETR queries aren't position-anchored).
+# Geometric augmentation-averaging is therefore ill-defined for set prediction.
+# param_selector all = canonical CoTTA (DETR ResNet BN stays frozen as buffers).
+name: cotta
+lr: 1.0e-5   # det shared lr (grid {1e-3,1e-4,1e-5} sweep → best per-task mean mAP)
+momentum: 0.9
+teacher_decay: 0.999
+restore_prob: 0.01
+steps: 1
+param_selector: all
+augmentations: 0
+augment_hflip_prob: 0.0
+augment_noise_std: 0.0

@@ -1,0 +1,12 @@
+# SAR for detection. Sharpness-aware (SAM) update + per-query reliable-sample
+# selection + EMA recovery trigger; adapts DETR transformer LayerNorm (ResNet
+# BN frozen). lr matches the detection fair default; tune in Phase C.
+name: sar
+lr: 1.0e-5   # det shared lr (grid {1e-3,1e-4,1e-5} sweep → best per-task mean mAP)
+momentum: 0.9
+rho: 0.05   # SAM radius = SAR paper / cls default; 0.5 overshoots (perturbation L2 norm = rho, lr-independent) and degraded sar
+adaptive: false
+steps: 1
+margin_factor: 0.4
+reset_constant_em: 0.2
+ema_decay: 0.9

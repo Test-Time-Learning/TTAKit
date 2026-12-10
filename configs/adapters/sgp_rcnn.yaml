@@ -1,0 +1,9 @@
+# Sensitivity-Guided Pruning on Faster R-CNN (CVPR'25 Oral): channel-sensitivity
+# soft sparsity + stochastic reactivation + feature alignment.
+name: sgp
+lr: 1.0e-4
+steps: 1
+align_weight: 1.0
+var_weight: 1.0
+sparsity_weight: 0.1
+reactivate_prob: 0.1

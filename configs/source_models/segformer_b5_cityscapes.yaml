@@ -1,0 +1,18 @@
+# SegFormer-B5 trained on Cityscapes (19 train-id classes) — the canonical
+# backbone for continual TTA segmentation (CoTTA / EcoTTA / BECoTTA all use it).
+# Source model for Cityscapes-C evaluation.
+#
+# Re-hosted under WNJXYK from upstream `nvidia/segformer-b5-finetuned-
+# cityscapes-1024-1024` (Apache-2.0), pinned by revision. Forward returns
+# (B, 19, H, W) logits upsampled to the input grid; SegFormer normalizes with
+# ImageNet mean/std.
+name: segformer-b5-cityscapes
+hf_repo: "WNJXYK/TTA-Cityscapes-SegFormer-B5"
+revision: "v1.0"
+framework: transformers
+arch: segformer
+task_type: segmentation
+input_size: 1024
+num_classes: 19
+normalization_mean: [0.485, 0.456, 0.406]
+normalization_std:  [0.229, 0.224, 0.225]

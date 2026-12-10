@@ -1,0 +1,12 @@
+name: memo
+lr: 5.0e-3          # official MEMO CIFAR lr (was 1e-4, far too small)
+momentum: 0.0       # official SGD has no momentum (was 0.9)
+weight_decay: 0.0
+steps: 1
+episodic: true
+param_selector: all
+augmentations: 8    # 32 was too slow for episodic full-stream (esp. ImageNet); 8 diverse views (translate+noise on, clean view dropped) keeps the fix tractable
+augment_hflip_prob: 0.5
+augment_noise_std: 0.05   # was 0 → only hflip was active → near-identical views
+augment_translate: 4      # was 0 → diversify views (approx AugMix geometry)
+max_batch_size: 8

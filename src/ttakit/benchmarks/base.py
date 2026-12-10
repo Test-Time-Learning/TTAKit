@@ -26,6 +26,11 @@ class Batch:
 class ShiftBenchmark(abc.ABC):
     spec: BenchmarkSpec
 
+    # Per-run seed mixed into sample-draw RNGs so each of the 5 leaderboard
+    # seeds re-samples the stream. Set by the orchestrator before each seed's
+    # run; not part of the (hashable) spec, so the benchmark hash is unchanged.
+    run_seed: int = 0
+
     def __init__(self, spec: BenchmarkSpec):
         self.spec = spec
 

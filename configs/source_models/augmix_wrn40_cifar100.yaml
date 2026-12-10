@@ -11,7 +11,7 @@
 # The WRN arch normalizes inputs internally with mu=sigma=0.5, so the
 # preprocessing pipeline below is an identity Normalize on [0,1] tensors.
 name: augmix-wrn40-cifar100
-hf_repo: "{hf_org}/TTA-CIFAR-100-AugMix-WRN40"
+hf_repo: "WNJXYK/TTA-CIFAR-100-AugMix-WRN40"
 revision: "v1.0"
 framework: torchvision_hf
 arch: wrn_40_2_augmix

@@ -7,7 +7,6 @@ state if it doesn't want to.
 from __future__ import annotations
 
 import copy
-from typing import Any, Iterable
 
 import torch
 from torch import nn

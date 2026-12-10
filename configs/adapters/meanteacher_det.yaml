@@ -1,0 +1,12 @@
+# Mean-Teacher self-training for detection (detection-native). EMA teacher
+# emits confident pseudo-detections; student distills them per query (class CE
+# + box L1) and the teacher follows by EMA. Adapts DETR transformer LayerNorm
+# (ResNet BN frozen). Starting hyperparameters; tune lr in Phase C.
+name: meanteacher
+lr: 1.0e-5   # det shared lr (grid {1e-3,1e-4,1e-5} sweep → best per-task mean mAP)
+momentum: 0.9
+steps: 1
+teacher_decay: 0.999     # EMA rate teacher <- student
+conf_threshold: 0.5      # teacher score gate for a foreground pseudo-label
+box_weight: 1.0          # L1 box-distillation weight
+bg_weight: 0.1           # push teacher-background queries toward no-object

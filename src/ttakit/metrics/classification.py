@@ -1,7 +1,7 @@
 """Classification metric: top-1 error, top-1 accuracy, per-class counts.
 
 Keeping it streaming (no stored per-batch predictions) matters because
-continual pipelines can iterate hundreds of thousands of samples.
+continual modes can iterate hundreds of thousands of samples.
 """
 from __future__ import annotations
 

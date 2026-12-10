@@ -1,0 +1,8 @@
+# VPTTA (CVPR'24) — segmentation-native single-image (episodic) TTA. Per-image
+# low-frequency FFT-amplitude visual prompt learned by a few entropy-min warm-up
+# steps; backbone untouched. EMA "prompt memory" warm-starts the next image.
+name: vptta
+prompt_lr: 1.0e-2
+warmup_steps: 4
+low_freq_ratio: 0.1   # fraction of the (low) frequency band the prompt covers
+memory_decay: 0.9     # EMA warm-start across images (prompt memory bank, simplified)

@@ -1,0 +1,23 @@
+name: ods
+# Optimizer (Adam) — official CIFAR config.
+lr: 1.0e-4
+wd: 0.0
+steps: 1
+# Decoupled label-shift refinement (LAME over source posteriors). CIFAR-10 has
+# only 10 classes, so the dense rbf graph (official ODS) clusters cleanly and
+# the strong smoothing helps — keep it here (CIFAR-100/ImageNet use sparse k-NN).
+knn: 5
+affinity: rbf
+max_steps: 100
+tol: 1.0e-8
+bound_lambda: 1.0
+# Class-balanced reservoir memory + predicted-label queue.
+# Capacity = num_classes × 10 (CIFAR-10: 10 classes). Per-step adaptation
+# forwards a 64-sample balanced replay (NOTE's replay_size), consistent with the
+# CIFAR-100 / ImageNet configs — a uniform replay budget across datasets instead
+# of CIFAR-10 alone forwarding the whole pool.
+queue_size: 100
+replay_size: 64
+# Learnt BN statistics with a small momentum (use_learnt_stats: True).
+use_learnt_stats: true
+bn_momentum: 0.01

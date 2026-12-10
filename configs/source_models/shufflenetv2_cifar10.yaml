@@ -1,0 +1,12 @@
+# ShuffleNetV2-x0.5 CIFAR-10 (chenyaofo, standard training). Small efficient CNN
+# for the model-axis. Arch vendored; weights on WNJXYK HF.
+name: shufflenetv2-cifar10
+hf_repo: "WNJXYK/TTA-CIFAR-10-ShuffleNetV2"
+revision: "v1.0"
+framework: torchvision_hf
+arch: "chenyaofo:cifar10_shufflenetv2_x0_5"
+task_type: classification
+input_size: 32
+num_classes: 10
+normalization_mean: [0.4914, 0.4822, 0.4465]
+normalization_std:  [0.2470, 0.2435, 0.2616]

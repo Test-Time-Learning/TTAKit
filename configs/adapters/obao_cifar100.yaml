@@ -1,0 +1,24 @@
+name: obao
+optimizer: adam
+lr: 1.0e-3
+momentum: 0.9
+beta: 0.9
+weight_decay: 0.0
+steps: 1
+teacher_decay: 0.999
+lambda_ce_trg: 1.0
+lambda_ce_low_ent: 1.0
+lambda_crp: 1.0   # INTERIM: official uses 200 but with a class-relation matrix
+                  # built from SOURCE FEATURE PROTOTYPES; our code builds it from
+                  # classifier weights, which diverge at 100 classes — so the 200×
+                  # term corrupts features. Until the prototype-based target is
+                  # implemented, λ=1 keeps CRP a minor nudge (matches the working
+                  # CIFAR-10 regime). TODO: prototype target → restore λ=200.
+entropy_margin_factor: 0.1
+buffer_size: 200
+buffer_batch_size: 64
+restore_prob: 0.0
+param_selector: all
+augment_hflip_prob: 0.5
+augment_noise_std: 0.0
+max_batch_size: 64

@@ -1,0 +1,14 @@
+# CoTTA for segmentation. Mean-teacher + stochastic restore over all params,
+# the canonical continual-TTA-seg method. Starting hyperparameters pending
+# Phase C validation. Augmentations kept light (the harness uses hflip/noise,
+# not CoTTA's full multi-scale TTA); revisit if teacher pseudo-labels are noisy.
+name: cotta
+lr: 1.0e-4   # shared fair lr across BOTH seg datasets (Cityscapes-C + ADE20K-C); 1e-3 collapses ADE
+momentum: 0.9
+teacher_decay: 0.999
+restore_prob: 0.01
+steps: 1
+param_selector: all
+augmentations: 4         # aligned to the cls default; hflip is now un-flipped
+augment_hflip_prob: 0.5  # before averaging (CoTTASegmentation._unaugment_probs),
+augment_noise_std: 0.0   # so dense augmentation-averaging is spatially correct

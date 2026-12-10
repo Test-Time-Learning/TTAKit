@@ -1,0 +1,33 @@
+name: deyo
+# NON-OFFICIAL on CIFAR: official DeYO (ICLR'24) only ships ImageNet-C /
+# Waterbirds / ColoredMNIST — there is NO official CIFAR-10/100-C config or
+# WRN/ResNeXt backbone. This transplants the official ImageNet recipe (freeze
+# last stage, patch-shuffle PLPD aug, margins 0.5/0.4·lnC, filter+reweight) to
+# CIFAR; lr is the standard CIFAR BN-affine TTA value. See deyo_imagenet.yaml
+# for the faithful ImageNet-C config.
+lr: 1.0e-3
+momentum: 0.9
+weight_decay: 0.0
+steps: 1
+deyo_margin_factor: 0.5
+margin_e0_factor: 0.4
+filter_ent: true
+filter_plpd: true
+plpd_threshold: 0.3   # official DeYO ImageNet-C value (exp_deyo.sh). 0.0 was
+                      # far too permissive — PLPD sample-selection effectively
+                      # disabled, letting harmful samples drive unbounded
+                      # entropy-min drift (collapse under continual).
+reweight_ent: 1.0
+reweight_plpd: 1.0
+aug_type: patch       # official DeYO uses patch-shuffle; the `occ` constants are
+                      # 224-specific and on CIFAR 32px occlusion was ~meaningless.
+occlusion_ratio: 0.5
+patch_len: 4
+# Freeze the LAST stage — official `collect_params` skips layer4 / last block /
+# final ViT blocks. Without this, entropy-min on the highest-capacity affines
+# drifts unchecked on long continual streams -> catastrophic collapse (worse
+# than plain tent). substring match, harmless when a pattern is absent.
+#   WRN block3 (augmix-wrn40 / wrn-28-10) · ResNeXt29 stage_3 ·
+#   ShuffleNetV2 stage4/conv5 · ViT blocks.9-11/norm.
+skip_keywords: ["block3", "stage_3", "stage4", "conv5",
+                "blocks.9", "blocks.10", "blocks.11", "norm."]

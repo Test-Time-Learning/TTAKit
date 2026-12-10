@@ -1,0 +1,9 @@
+name: sar
+lr: 2.5e-4
+momentum: 0.9
+rho: 0.05   # official SAM default (sam.py); 0.5 was 10x too large → SAM perturbation overshoots → continual collapse on long ImageNet stream
+margin_factor: 0.4
+reset_constant_em: 0.2
+ema_decay: 0.9
+steps: 1
+skip_keywords: []

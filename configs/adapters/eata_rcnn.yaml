@@ -1,0 +1,10 @@
+# EATA on Faster R-CNN — per-proposal entropy filter + redundancy + identity-Fisher.
+# lr grid-tuned on FRCNN (fog×3000): 1e-4 drifts the BN affine over the long online stream; 1e-6 best.
+# margin_factor (not a raw e_margin) → margin = 0.4·ln(91)≈1.8; a raw e_margin far
+# above the max entropy makes the reweight exp(margin−H) explode and collapse the model.
+name: eata
+lr: 1.0e-6
+steps: 1
+margin_factor: 0.4
+d_margin: 0.05
+fisher_alpha: 1.0

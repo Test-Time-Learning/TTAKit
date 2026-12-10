@@ -1,0 +1,10 @@
+name: cotta
+lr: 1.0e-3
+momentum: 0.9
+teacher_decay: 0.999
+restore_prob: 0.01
+steps: 1
+param_selector: all
+augmentations: 4
+augment_hflip_prob: 0.5
+augment_noise_std: 0.0

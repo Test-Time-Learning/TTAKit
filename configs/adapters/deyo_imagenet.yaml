@@ -1,0 +1,24 @@
+name: deyo
+# Official DeYO ImageNet-C: lr = (0.00025/64)*batch_size = 2.5e-4 at bs=64
+# (main.py). Our prior 1e-3 was 4x too high; combined with DeYO's reweight
+# coefficient (>=2 for selected samples) it amplified the effective LR enough
+# to collapse the model on long continual streams.
+lr: 2.5e-4
+momentum: 0.9
+weight_decay: 0.0
+steps: 1
+deyo_margin_factor: 0.5
+margin_e0_factor: 0.4
+filter_ent: true
+filter_plpd: true
+plpd_threshold: 0.3
+reweight_ent: 1.0
+reweight_plpd: 1.0
+aug_type: patch       # official ImageNet default (patch-shuffle), patch_len 4
+occlusion_ratio: 0.5
+patch_len: 4
+# Freeze the LAST stage (official collect_params skips layer4 / convnext
+# stages.3 / final ViT blocks + final norm). substring match.
+#   ResNet18/50 layer4 · ConvNeXt-T stages.3 · ViT-B16 blocks.9-11/norm.
+skip_keywords: ["layer4", "stages.3",
+                "blocks.9", "blocks.10", "blocks.11", "norm."]

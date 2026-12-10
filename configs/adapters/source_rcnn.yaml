@@ -1,0 +1,2 @@
+# Source baseline on Faster R-CNN — no adaptation. arch routes via (name, task, arch).
+name: source

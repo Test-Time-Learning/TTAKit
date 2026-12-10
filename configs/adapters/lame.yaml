@@ -1,0 +1,13 @@
+name: lame
+# kNN is the paper-recommended sparse affinity. Dense `rbf` over-mixes
+# catastrophically when classes >> batch coverage (CIFAR-100 / ImageNet:
+# <1 sample/class per batch → smoothing collapses to the centroid; verified:
+# rbf gave 92% err vs ~85% source on an ImageNet-C subset). LAME ≈ source on
+# ImageNet-C is its genuine *conservative* behaviour (designed not to hurt),
+# not a bug.
+affinity: knn
+knn: 5
+sigma: 0.0
+bound_lambda: 1.0
+max_steps: 100
+tol: 1.0e-8

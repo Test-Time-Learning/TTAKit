@@ -1,0 +1,10 @@
+# DIGA (CVPR'23) — backward-free segmentation TTA. DAM mixes source/instance
+# BN statistics (no-op on SegFormer's LayerNorm); SAM fuses an EMA class-
+# prototype classifier with the model softmax. No gradients. Shared fair
+# hyperparameters across Cityscapes-C + ADE20K-C; tune in Phase C if needed.
+name: diga
+dam_lambda: 0.1          # weight on current-instance BN stats (0=source, 1=batch)
+proto_momentum: 0.9      # EMA decay for class prototypes
+conf_threshold: 0.9      # only high-confidence pixels update prototypes
+fusion_alpha: 0.5        # blend weight: model softmax vs prototype softmax
+proto_temp: 0.1          # temperature on cosine-similarity prototype logits

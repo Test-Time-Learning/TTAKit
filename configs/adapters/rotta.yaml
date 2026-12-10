@@ -1,0 +1,12 @@
+name: rotta
+lr: 1.0e-3
+momentum: 0.9
+weight_decay: 0.0
+alpha: 0.05
+teacher_momentum: 0.001
+memory_size: 64
+update_frequency: 64
+lambda_t: 1.0
+lambda_u: 1.0
+augment_hflip_prob: 0.5
+augment_noise_std: 0.0

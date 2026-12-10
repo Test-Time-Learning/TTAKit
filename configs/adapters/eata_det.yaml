@@ -1,0 +1,10 @@
+# EATA for detection. Per-query entropy + redundancy filtering with an
+# identity-Fisher (L2-to-source) anchor; adapts DETR transformer LayerNorm
+# (ResNet BN frozen). lr matches the detection fair default; tune in Phase C.
+name: eata
+lr: 1.0e-5   # det shared lr (grid {1e-3,1e-4,1e-5} sweep → best per-task mean mAP)
+momentum: 0.9
+steps: 1
+margin_factor: 0.4
+d_margin: 0.05
+fisher_alpha: 1.0

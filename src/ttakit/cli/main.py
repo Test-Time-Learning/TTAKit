@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import click
 
-from . import merge, quick_try, run, verify
+from . import merge, quick_try, run
 
 
 @click.group()
@@ -15,7 +15,6 @@ def cli() -> None:
 cli.add_command(run.run_cmd, name="run")
 cli.add_command(quick_try.quick_try_cmd, name="quick-try")
 cli.add_command(merge.merge_cmd, name="merge")
-cli.add_command(verify.verify_cmd, name="verify")
 
 
 if __name__ == "__main__":

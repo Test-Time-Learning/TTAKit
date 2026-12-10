@@ -1,0 +1,64 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.claude/
+.codex
+.DS_Store
+
+# publish / hf upload caches (weights, tarballs, per-file metadata)
+/.cache/
+
+# RobustBench-downloaded source weights (re-downloaded on demand; mirrored to HF)
+/models/
+
+# Claude Code local session state
+/.claude/
+
+# local artifacts
+/results/
+
+# developer files
+plan.md
+
+# paper / submission-related materials (separate repos or local-only)
+# AAAI27-UTTAB  = camera-ready paper sources (own repo: WNJXYK/AAAI27-UTTAB)
+# paperlist     = paper-list website  (own repo: Test-Time-Learning/adaptation)
+# leaderboard   = leaderboard website (own repo: Test-Time-Learning/tta-leaderboard)
+# code, *.zip   = anonymized submission artifact snapshot / tarballs
+/AAAI27-UTTAB
+/paperlist
+/leaderboard
+/code
+/code.zip
+/papers.zip
+/results.zip
+
+# docs site — held back from initial release
+/docs
+/mkdocs.yml
+
+# internal dev notes (machine-specific handoff / audit notes)
+/CLAUDE.md
+/docs/m4_segmentation_handoff.md
+/docs/fairness_audit.md
+
+# machine-specific ops scripts (hardcoded hosts/paths)
+/scripts/run_segdet*.sh
+/scripts/run_source_variants.sh
+/scripts/sync_results.sh
+
+# local-only dataset/model build & publish tooling (assets already published to
+# HF; kept locally for reproducibility, not tracked)
+/scripts/drive_*.sh
+/scripts/build_*.py
+/scripts/publish_*.py
+
+# Paper List
+papers
