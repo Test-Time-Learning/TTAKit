@@ -1,7 +1,8 @@
 # UNITE
 
-Code for the AAAI 2027 paper *"UNITE: Benchmark Test-Time Adaptation across
-Tasks, Architectures, Protocols and Metrics"*.
+Code for the AAAI 2027 paper *"UNITE: Unified Test-Time Adaptation
+Benchmark across Tasks, Architectures, Protocols and Metrics"* (Zhou et al.,
+Nanjing University).
 
 UNITE is a unified benchmark for studying whether test-time adaptation (TTA)
 conclusions transfer across evaluation environments. It integrates 24
@@ -96,10 +97,10 @@ changes; see `tests/test_smoke.py` for a minimal registration example.
 ## Citation
 
 ```bibtex
-@inproceedings{unite2027,
-  title     = {UNITE: Benchmark Test-Time Adaptation across Tasks,
+@inproceedings{zhou2027unite,
+  title     = {UNITE: Unified Test-Time Adaptation Benchmark across Tasks,
                Architectures, Protocols and Metrics},
-  author    = {Test-Time-Learning},
+  author    = {Zhou, Zhi and Yu, Kun-Yang and Tian, Shi-Yu and Yang, Ming and Li, Yu-Feng},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
