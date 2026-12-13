@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UNITE — Unified Test-Time Adaptation Benchmark</title>
+<meta name="description" content="UNITE: a unified benchmark for test-time adaptation across classification, segmentation, and detection — 24 methods, pinned models and datasets, reproducible evaluation."/>
+<style>
+  :root{
+    --paper:#f4f1e8; --card:#fbfaf5;
+    --line:#e4ddca; --accent:#13b3a8; --accent2:#c2902f;
+    --text:#22252f; --muted:#5b5f6e; --ink:#10132a;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); color:var(--text);
+        font-family:Georgia,"Times New Roman",serif; line-height:1.65; }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 1.5rem; }
+
+  header{ background:
+            radial-gradient(circle at 18% 0%, #232a52 0%, transparent 55%),
+            linear-gradient(135deg,#10132a 0%,#1b2140 100%);
+          color:#f2f0e9; padding:4.5rem 0 3.5rem;
+          border-bottom:3px solid transparent;
+          border-image:linear-gradient(90deg,var(--accent),var(--accent2)) 1; }
+  header h1{ margin:0 0 .4rem; font-size:2.6rem; letter-spacing:.5px; }
+  header .sub{ color:#cfd3e8; font-size:1.15rem; font-style:italic; max-width:640px; }
+  header .meta{ margin-top:1.4rem; font-size:.92rem; color:#9fa5c4; }
+  header .meta a{ color:var(--accent); text-decoration:none; }
+  .badge{ display:inline-block; padding:.15rem .7rem; margin-right:.5rem;
+          border:1px solid #46506f; border-radius:.4rem; font-size:.85rem;
+          background:rgba(255,255,255,.05); color:#cfeae6; }
+
+  section{ padding:2.4rem 0 1.2rem; }
+  h2{ font-size:1.4rem; margin:0 0 1rem; color:var(--ink);
+      border-bottom:1px solid var(--line); padding-bottom:.45rem; }
+  .card{ background:var(--card); border:1px solid var(--line);
+         border-radius:.6rem; padding:1.4rem 1.6rem; margin-bottom:1.2rem; }
+
+  table{ width:100%; border-collapse:collapse; font-size:.94rem; }
+  th,td{ text-align:left; padding:.55rem .6rem;
+         border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th{ color:var(--ink); font-weight:600; }
+  td.name{ color:var(--muted); }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+         gap:1rem; margin-bottom:1.2rem; }
+  .stat{ background:var(--card); border:1px solid var(--line); border-radius:.6rem;
+         padding:1.1rem 1.2rem; text-align:center; }
+  .stat .n{ font-size:2rem; color:var(--accent); font-weight:700; }
+  .stat .l{ font-size:.85rem; color:var(--muted); }
+
+  pre{ background:var(--ink); color:#dfe3f5; border-radius:.5rem;
+       padding:1rem 1.2rem; overflow-x:auto; font-size:.88rem; line-height:1.5; }
+
+  footer{ padding:2rem 0 2.5rem; color:var(--muted); font-size:.85rem;
+          border-top:1px solid var(--line); margin-top:2rem; }
+  a{ color:var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>UNITE</h1>
+    <div class="sub">Unified Test-Time Adaptation Benchmark across Tasks,
+      Architectures, Protocols and Metrics</div>
+    <div class="meta">
+      <span class="badge">AAAI 2027</span>
+      Zhi Zhou, Kun-Yang Yu, Shi-Yu Tian, Ming Yang, Yu-Feng Li<br/>
+      National Key Laboratory for Novel Software Technology, Nanjing University
+      · <a href="mailto:zhouz@lamda.nju.edu.cn">zhouz@lamda.nju.edu.cn</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="grid">
+      <div class="stat"><div class="n">24</div><div class="l">adaptation methods</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">tasks (cls / seg / det)</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">corrupted benchmarks</div></div>
+      <div class="stat"><div class="n">14</div><div class="l">source models</div></div>
+    </div>
+    <div class="card">
+      UNITE is a unified benchmark for studying whether test-time adaptation (TTA)
+      conclusions transfer across evaluation environments. It integrates 24
+      adaptation methods spanning classification, semantic segmentation, and
+      object detection, evaluated under diverse model architectures, stream
+      protocols, task-native metrics, and computational budgets. All experiments
+      are reproducible with a single command against pinned source models and
+      datasets, and the evaluation kernel is also available as a library API.
+    </div>
+  </section>
+
+  <section>
+    <h2>Scope</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Task</th><th>Benchmarks</th><th>Metrics</th><th>Methods</th></tr></thead>
+        <tbody>
+          <tr><td>Classification</td><td class="name">CIFAR-10-C, CIFAR-100-C, ImageNet-C</td><td>error</td>
+              <td class="name">tent, t3a, adabn, eata, sar, deyo, cotta, rotta, note, ods, santa, lame, gold, rmt, adacontrast</td></tr>
+          <tr><td>Segmentation</td><td class="name">Cityscapes-C, ADE20K-C</td><td>mIoU</td>
+              <td class="name">tent, cotta, eata, sar, diga, svdp, vptta</td></tr>
+          <tr><td>Detection (DETR)</td><td class="name">COCO-C</td><td>COCO mAP</td>
+              <td class="name">tent, cotta, eata, sar, mean-teacher, actmad, stfar, memclr</td></tr>
+          <tr><td>Detection (Faster R-CNN)</td><td class="name">COCO-C</td><td>COCO mAP</td>
+              <td class="name">tent, cotta, eata, sar, actmad, mean-teacher, stfar, memclr, iou-filter, sgp</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Getting started</h2>
+    <pre>uv pip install -e .
+
+# run a pinned reproduction (one JSON per seed under results/)
+ttakit run --config configs/reproductions/tent_cifar10c_online.yaml
+ttakit merge --results-dir results/ --output results/merged.json</pre>
+  </section>
+
+  <section>
+    <h2>Resources</h2>
+    <div class="card">
+      <ul>
+        <li><a href="https://github.com/Test-Time-Learning/TTAKit">Code</a> — the benchmark and library</li>
+        <li><a href="https://github.com/Test-Time-Learning/tta-leaderboard">Leaderboard</a> — full result snapshot</li>
+        <li>Models &amp; datasets — pinned on Hugging Face under <code>WNJXYK/TTA-*</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Citation</h2>
+    <pre>@inproceedings{zhou2027unite,
+  title     = {UNITE: Unified Test-Time Adaptation Benchmark across Tasks,
+               Architectures, Protocols and Metrics},
+  author    = {Zhou, Zhi and Yu, Kun-Yang and Tian, Shi-Yu and Yang, Ming and Li, Yu-Feng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+  </section>
+
+  <footer>
+    Released under the Apache 2.0 license.
+    UNITE is developed at LAMDA, Nanjing University.
+  </footer>
+
+</div>
+</body>
+</html>
